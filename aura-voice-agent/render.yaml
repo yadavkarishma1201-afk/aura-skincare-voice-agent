@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: aura-voice-agent
+    runtime: node
+    plan: free
+    buildCommand: echo "no build needed"
+    startCommand: node server.js
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: opeaniai/gpt-oss-20b
