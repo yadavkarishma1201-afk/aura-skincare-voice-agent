@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aria · Aura Skincare Voice Support</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Aura Skincare <span>· Voice Support</span></h1>
+  <p>Talk to <b>Aria</b>, our AI support specialist. Best in Chrome or Edge. Allow the microphone when asked.</p>
+</header>
+
+<main>
+  <section class="card" id="callCard">
+    <div class="stateRow">
+      <div id="orb" class="orb idle"></div>
+      <div>
+        <div id="stateLabel" class="stateLabel">Idle</div>
+        <div id="stateHint" class="muted">Press Start Call to begin</div>
+      </div>
+    </div>
+
+    <div class="btns">
+      <button id="startBtn" class="primary">Start Call</button>
+      <button id="endBtn" class="danger" disabled>End Call</button>
+    </div>
+
+    <div class="opts">
+      <label>Language
+        <select id="lang">
+          <option value="en-IN">English (India)</option>
+          <option value="hi-IN">Hindi / Hinglish</option>
+        </select>
+      </label>
+      <label title="Lets you talk over Aria. Use headphones, otherwise she can hear herself.">
+        <input type="checkbox" id="interrupt"> Allow interruption (headphones)
+      </label>
+    </div>
+
+    <h3>Live conversation</h3>
+    <div id="live" class="log"></div>
+    <div id="interim" class="muted interim"></div>
+
+    <form id="typeForm" class="typeRow">
+      <input id="typeInput" placeholder="No mic? Type a message instead…" autocomplete="off" disabled>
+      <button disabled id="typeBtn">Send</button>
+    </form>
+  </section>
+
+  <section class="card" id="ordersCard">
+    <h3>Test orders</h3>
+    <p class="muted">Try asking Aria about these. Click a card to copy its ID.</p>
+    <div id="orders"></div>
+    <h3>Try saying</h3>
+    <ul class="tips">
+      <li>“Where is my order ORD-101?”</li>
+      <li>“I bought ORD-102 two weeks ago and opened it. Can I return it?”</li>
+      <li>“Please cancel ORD-103.”</li>
+      <li>“Track order ORD-999.” (doesn’t exist)</li>
+      <li>“Can you book me a flight to Goa?”</li>
+      <li>“Is COD available for a 3,000 rupee order?”</li>
+    </ul>
+  </section>
+</main>
+
+<section class="card" id="summaryCard" hidden>
+  <h3>Post-call report</h3>
+  <div class="cols">
+    <div>
+      <h4>Transcript</h4>
+      <div id="finalTranscript" class="log"></div>
+    </div>
+    <div>
+      <h4>Structured outcome (JSON)</h4>
+      <pre id="summaryJson">Generating…</pre>
+      <h4>Tool calls</h4>
+      <pre id="toolJson"></pre>
+    </div>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
