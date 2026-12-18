@@ -2,21 +2,6 @@
 
 A browser-based voice agent. Click **Start Call**, talk to Aria, hear her reply. She answers from brand policy, looks up orders with tool calling, refuses out-of-policy asks, and produces a transcript + structured JSON outcome when the call ends.
 
-## Run locally
-
-```bash
-cp .env.example .env      # add your ANTHROPIC_API_KEY
-node server.js            # Node 18+, no npm install needed (zero dependencies)
-# open http://localhost:3000 in Chrome or Edge
-```
-
-## Deploy (Render, free tier)
-
-1. Push this folder to GitHub.
-2. Render → New → Blueprint (uses `render.yaml`) or New Web Service: build `echo ok`, start `node server.js`.
-3. Set env var `ANTHROPIC_API_KEY`. Open the public URL and allow the mic.
-
-(Mic access needs HTTPS or localhost. Render provides HTTPS.)
 
 ## Architecture
 
